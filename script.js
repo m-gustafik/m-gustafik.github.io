@@ -34,6 +34,13 @@ const collabs = [
    ========================================================= */
 const events = [
   {
+    year: "2025",
+    title: "FIRST LEGO League Slovakia",
+    role: "Programmer & presenter",
+    award: "Best Presentation award",
+    description: "Programmed a LEGO Mindstorms robot to complete missions on the competition table, and delivered our team presentation to the judges, introducing our team, our approach and what drives us.",
+  },
+  {
     year: "2026",
     title: "ESET 4 schools",
     role: "Invited participant",
@@ -94,6 +101,7 @@ document.getElementById("eventList").innerHTML = events.map(e => `
     <div>
       <h3>${e.title}${e.role ? `<span class="event-role">${e.role}</span>` : ""}</h3>
       <p>${e.description}</p>
+      ${e.award ? `<p class="event-award">${e.award}</p>` : ""}
     </div>
   </article>`).join("");
 
