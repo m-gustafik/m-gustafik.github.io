@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="nav">
@@ -23,6 +23,7 @@
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#collabs">Collabs</a>
+      <a href="#events">Events</a>
       <a href="#contact" class="btn btn-small">Say hi</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span>
@@ -36,7 +37,8 @@
     <a href="#skills"><span class="num">02</span> Skills</a>
     <a href="#projects"><span class="num">03</span> Projects</a>
     <a href="#collabs"><span class="num">04</span> Collaborations</a>
-    <a href="#contact"><span class="num">05</span> Contact</a>
+    <a href="#events"><span class="num">05</span> Events</a>
+    <a href="#contact"><span class="num">06</span> Contact</a>
   </div>
 
   <main id="top">
@@ -107,9 +109,15 @@
       <div class="projects" id="collabList"></div>
     </section>
 
+    <!-- EVENTS (filled from script.js) -->
+    <section id="events" class="section">
+      <h2><span class="num">05</span> Events</h2>
+      <div class="events" id="eventList"></div>
+    </section>
+
     <!-- CONTACT -->
     <section id="contact" class="section contact">
-      <h2><span class="num">05</span> Contact</h2>
+      <h2><span class="num">06</span> Contact</h2>
       <p class="lead">Got an idea, a question or a project? Let's talk.</p>
       <div class="actions">
         <!-- Email is assembled by JavaScript so spam bots can't read it -->
@@ -124,6 +132,6 @@
     <p>© <span id="year"></span> Martin Gustafík · Built by hand with HTML, CSS & JS</p>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

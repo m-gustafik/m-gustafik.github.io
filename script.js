@@ -28,6 +28,19 @@ const collabs = [
   // },
 ];
 
+/* =========================================================
+   YOUR EVENTS — competitions, programs, workshops...
+   Newest first. Copy a block, paste it, fill it in.
+   ========================================================= */
+const events = [
+  {
+    year: "2026",
+    title: "ESET 4 schools",
+    role: "Invited participant",
+    description: "Attended the ESET 4 schools program and applied for the duel / chess master challenge.",
+  },
+];
+
 /* ---------- Render projects ---------- */
 const list = document.getElementById("projectList");
 
@@ -73,6 +86,16 @@ if (collabs.length === 0) {
       </div>
     </article>`).join("");
 }
+
+/* ---------- Render events ---------- */
+document.getElementById("eventList").innerHTML = events.map(e => `
+  <article class="event">
+    <span class="event-year">${e.year}</span>
+    <div>
+      <h3>${e.title}${e.role ? `<span class="event-role">${e.role}</span>` : ""}</h3>
+      <p>${e.description}</p>
+    </div>
+  </article>`).join("");
 
 /* ---------- Phone menu ---------- */
 const menuBtn = document.getElementById("menuBtn");
