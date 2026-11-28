@@ -73,13 +73,6 @@ document.getElementById("emailBtn").addEventListener("click", () => {
   document.getElementById("emailOut").innerHTML = `<a href="mailto:${email}">${email}</a>`;
 });
 
-/* ---------- Cursor glow ---------- */
-const glow = document.querySelector(".glow");
-window.addEventListener("pointermove", e => {
-  glow.style.setProperty("--x", e.clientX + "px");
-  glow.style.setProperty("--y", e.clientY + "px");
-});
-
 /* ---------- Reveal sections on scroll ---------- */
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => e.isIntersecting && e.target.classList.add("visible"));
