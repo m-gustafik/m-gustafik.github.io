@@ -13,6 +13,21 @@ const projects = [
   // },
 ];
 
+/* =========================================================
+   YOUR COLLABORATIONS — projects made with other people.
+   Same idea: copy a block, paste it, fill it in.
+   ========================================================= */
+const collabs = [
+  // {
+  //   title: "Team Project",
+  //   with: "Name Surname",
+  //   description: "What we built together and what my part was.",
+  //   tags: ["JavaScript", "Teamwork"],
+  //   link: "",
+  //   code: "",
+  // },
+];
+
 /* ---------- Render projects ---------- */
 const list = document.getElementById("projectList");
 
@@ -35,6 +50,42 @@ if (projects.length === 0) {
       </div>
     </article>`).join("");
 }
+
+/* ---------- Render collaborations ---------- */
+const collabList = document.getElementById("collabList");
+if (collabs.length === 0) {
+  collabList.innerHTML = `
+    <article class="card card-empty">
+      <h3>Your idea could be here</h3>
+      <p>Have a project and need someone to design or code it with you? Let's build it together.</p>
+      <div class="card-links"><a href="#contact">Let's collaborate →</a></div>
+    </article>`;
+} else {
+  collabList.innerHTML = collabs.map(p => `
+    <article class="card reveal">
+      <h3>${p.title}</h3>
+      ${p.with ? `<p class="with">with ${p.with}</p>` : ""}
+      <p>${p.description}</p>
+      <div class="tags">${p.tags.map(t => `<span>#${t}</span>`).join("")}</div>
+      <div class="card-links">
+        ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Live ↗</a>` : ""}
+        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener">Code ↗</a>` : ""}
+      </div>
+    </article>`).join("");
+}
+
+/* ---------- Phone menu ---------- */
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+function setMenu(open) {
+  mobileMenu.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menuBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(!mobileMenu.classList.contains("open")); });
+mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("click", e => { if (!mobileMenu.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 /* ---------- Mini terminal ---------- */
 const termOut = document.getElementById("termOut");
