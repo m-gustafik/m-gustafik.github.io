@@ -1,0 +1,92 @@
+/* =========================================================
+   YOUR PROJECTS — add new ones here!
+   Copy one block { ... }, paste it into the list, fill it in.
+   "link" = live demo, "code" = GitHub repo. Leave "" if none.
+   ========================================================= */
+const projects = [
+  // {
+  //   title: "My First Project",
+  //   description: "A short sentence about what it does and why you built it.",
+  //   tags: ["HTML", "CSS", "JavaScript"],
+  //   link: "https://m-gustafik.github.io/my-first-project",
+  //   code: "https://github.com/m-gustafik/my-first-project",
+  // },
+];
+
+/* ---------- Render projects ---------- */
+const list = document.getElementById("projectList");
+
+if (projects.length === 0) {
+  list.innerHTML = `
+    <article class="card card-empty">
+      <h3>First project loading…</h3>
+      <p>New things are being built right now. Check back soon — or follow along on GitHub.</p>
+      <div class="card-links"><a href="https://github.com/m-gustafik" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>`;
+} else {
+  list.innerHTML = projects.map(p => `
+    <article class="card reveal">
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      <div class="tags">${p.tags.map(t => `<span>#${t}</span>`).join("")}</div>
+      <div class="card-links">
+        ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Live ↗</a>` : ""}
+        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener">Code ↗</a>` : ""}
+      </div>
+    </article>`).join("");
+}
+
+/* ---------- Mini terminal ---------- */
+const termOut = document.getElementById("termOut");
+const answers = {
+  whoami: "Martin — programming student @ Zochova, Bratislava.",
+  skills: "html  css  javascript  python  web-design",
+  status: "Building new projects... ████████░░ 80%",
+  coffee: "Error 418: I'm a teapot. Try again after the next commit",
+};
+
+function runCmd(cmd) {
+  const line = document.createElement("div");
+  line.innerHTML = `<span class="prompt">$</span> ${cmd}<span class="out"></span>`;
+  termOut.appendChild(line);
+  const out = line.querySelector(".out");
+  const text = answers[cmd];
+  let i = 0;
+  const type = setInterval(() => {
+    out.textContent += text[i++];
+    if (i >= text.length) clearInterval(type);
+  }, 18);
+  // keep only the last 3 commands so it never overflows
+  while (termOut.children.length > 3) termOut.firstChild.remove();
+}
+
+document.querySelectorAll(".term-cmds button").forEach(btn =>
+  btn.addEventListener("click", () => runCmd(btn.dataset.cmd))
+);
+runCmd("whoami");
+
+/* ---------- Spam-safe email ---------- */
+// The address is stored in pieces, so bots scanning the page can't find it.
+const parts = ["gustafikm09", "gmail", "com"];
+document.getElementById("emailBtn").addEventListener("click", () => {
+  const email = `${parts[0]}@${parts[1]}.${parts[2]}`;
+  document.getElementById("emailOut").innerHTML = `<a href="mailto:${email}">${email}</a>`;
+});
+
+/* ---------- Cursor glow ---------- */
+const glow = document.querySelector(".glow");
+window.addEventListener("pointermove", e => {
+  glow.style.setProperty("--x", e.clientX + "px");
+  glow.style.setProperty("--y", e.clientY + "px");
+});
+
+/* ---------- Reveal sections on scroll ---------- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => e.isIntersecting && e.target.classList.add("visible"));
+}, { threshold: 0.15 });
+document.querySelectorAll(".section, .card").forEach(el => {
+  el.classList.add("reveal");
+  observer.observe(el);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
