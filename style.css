@@ -198,14 +198,20 @@ footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size:
 /* SLIDER */
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
 .section-head h2 { margin-bottom: 0; }
-.slider-nav { display: flex; gap: 8px; }
+.slider-wrap { position: relative; }
+.slider-wrap .slide-btn {
+  position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .55);
+}
+.slider-wrap .prev { left: -21px; }
+.slider-wrap .next { right: -21px; }
 .slide-btn {
   width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  font-size: 1.1rem; transition: border-color .2s, color .2s, opacity .2s;
+  font-size: 1.1rem; transition: border-color .2s, color .2s, opacity .25s;
 }
 .slide-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-.slide-btn:disabled { opacity: .3; cursor: default; }
+.slide-btn:disabled { opacity: 0; pointer-events: none; }
 .projects.slider {
   display: flex; gap: 20px; overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory; scroll-behavior: smooth;
@@ -282,6 +288,8 @@ footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size:
   .chip { padding: 8px 16px; font-size: .92rem; }
   .section-head { margin-bottom: 24px; }
   .slide-btn { width: 36px; height: 36px; font-size: .95rem; }
+  .slider-wrap .prev { left: -8px; }
+  .slider-wrap .next { right: -8px; }
   /* phone: one card centred, a bit of the neighbours peeking out on both sides */
   /* stretch the row to the screen edges (same amount as main's side padding),
      then each card is exactly the row's inner width, so it always sits centred */

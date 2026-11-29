@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
   <header class="nav">
@@ -100,25 +100,25 @@
     <section id="projects" class="section">
       <div class="section-head">
         <h2><span class="num">03</span> Projects</h2>
-        <div class="slider-nav">
-          <button class="slide-btn" data-target="projectList" data-dir="-1" aria-label="Previous">←</button>
-          <button class="slide-btn" data-target="projectList" data-dir="1" aria-label="Next">→</button>
-        </div>
       </div>
-      <div class="projects slider" id="projectList" tabindex="0" aria-label="Projects, scroll sideways"></div>
+      <div class="slider-wrap">
+        <button class="slide-btn prev" data-target="projectList" data-dir="-1" aria-label="Previous">←</button>
+        <div class="projects slider" id="projectList" tabindex="0" aria-label="Projects, scroll sideways"></div>
+        <button class="slide-btn next" data-target="projectList" data-dir="1" aria-label="Next">→</button>
+      </div>
     </section>
 
     <!-- COLLABORATIONS (filled from script.js) -->
     <section id="collabs" class="section">
       <div class="section-head">
         <h2><span class="num">04</span> Collaborations</h2>
-        <div class="slider-nav">
-          <button class="slide-btn" data-target="collabList" data-dir="-1" aria-label="Previous">←</button>
-          <button class="slide-btn" data-target="collabList" data-dir="1" aria-label="Next">→</button>
-        </div>
       </div>
       <p class="lead section-lead">Projects I've built together with other people. Always open to new ones.</p>
-      <div class="projects slider" id="collabList" tabindex="0" aria-label="Collaborations, scroll sideways"></div>
+      <div class="slider-wrap">
+        <button class="slide-btn prev" data-target="collabList" data-dir="-1" aria-label="Previous">←</button>
+        <div class="projects slider" id="collabList" tabindex="0" aria-label="Collaborations, scroll sideways"></div>
+        <button class="slide-btn next" data-target="collabList" data-dir="1" aria-label="Next">→</button>
+      </div>
     </section>
 
     <!-- EVENTS (filled from script.js) -->
@@ -144,6 +144,6 @@
     <p>© <span id="year"></span> Martin Gustafík · Built with HTML, CSS & JavaScript</p>
   </footer>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>
