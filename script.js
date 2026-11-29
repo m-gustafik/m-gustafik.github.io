@@ -4,8 +4,20 @@
    "link" = live demo, "code" = GitHub repo. Leave "" if none.
    ========================================================= */
 const projects = [
+  {
+    title: "Platform Shooter",
+    status: "In development",
+    image: "images/platform-shooter.png",
+    description: "A pixel-art platform shooter made in Godot 4, where your gun's recoil is your double jump.",
+    more: "Shoot downward and the recoil launches you into the air. Fight through levels of enemies that hunt you, and pick a random power after each one, like ricochet, explosive or homing bullets, so every run plays differently. Spend coins in the shop on upgrades between levels.",
+    tags: ["Godot 4", "GDScript", "Pixel art"],
+    link: "",
+    code: "",
+  },
   // {
   //   title: "My First Project",
+  //   image: "images/my-first-project.png",   // optional picture
+  //   more: "Longer text shown after Read more.",  // optional
   //   description: "A short sentence about what it does and why you built it.",
   //   tags: ["HTML", "CSS", "JavaScript"],
   //   link: "https://m-gustafik.github.io/my-first-project",
@@ -61,8 +73,13 @@ if (projects.length === 0) {
 } else {
   list.innerHTML = projects.map(p => `
     <article class="card reveal">
-      <h3>${p.title}</h3>
+      ${p.image ? `<div class="card-media"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>` : ""}
+      <div class="card-head">
+        <h3>${p.title}</h3>
+        ${p.status ? `<span class="status">${p.status}</span>` : ""}
+      </div>
       <p>${p.description}</p>
+      ${p.more ? `<p class="more" hidden>${p.more}</p><button class="more-btn" aria-expanded="false">Read more</button>` : ""}
       <div class="tags">${p.tags.map(t => `<span>#${t}</span>`).join("")}</div>
       <div class="card-links">
         ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Live ↗</a>` : ""}
@@ -70,6 +87,17 @@ if (projects.length === 0) {
       </div>
     </article>`).join("");
 }
+
+/* ---------- "Read more" buttons ---------- */
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".more-btn");
+  if (!btn) return;
+  const more = btn.previousElementSibling;
+  const open = more.hidden;
+  more.hidden = !open;
+  btn.textContent = open ? "Show less" : "Read more";
+  btn.setAttribute("aria-expanded", open);
+});
 
 /* ---------- Render collaborations ---------- */
 const collabList = document.getElementById("collabList");
