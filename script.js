@@ -152,9 +152,10 @@ document.querySelectorAll(".slider").forEach(slider => {
   updateArrows(slider);
 });
 window.addEventListener("resize", () => document.querySelectorAll(".slider").forEach(updateArrows));
-document.querySelectorAll(".slide-btn").forEach(b => b.addEventListener("click", () =>
-  slide(document.getElementById(b.dataset.target), Number(b.dataset.dir))
-));
+document.querySelectorAll(".slide-btn").forEach(b => b.addEventListener("click", e => {
+  slide(document.getElementById(b.dataset.target), Number(b.dataset.dir));
+  if (e.pointerType !== "mouse" && e.detail > 0) b.blur(); // don't leave it highlighted after a tap
+}));
 
 /* ---------- Render events ---------- */
 document.getElementById("eventList").innerHTML = events.map(e => `

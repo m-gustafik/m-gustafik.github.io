@@ -210,7 +210,11 @@ footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size:
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
   font-size: 1.1rem; transition: border-color .2s, color .2s, opacity .25s;
 }
-.slide-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+/* hover colour only on devices with a real mouse (phones keep "hover" stuck after a tap) */
+@media (hover: hover) { .slide-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); } }
+.slide-btn { -webkit-tap-highlight-color: transparent; outline: none; }
+.slide-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+.slide-btn:active { transform: translateY(-50%) scale(.92); }
 .slide-btn:disabled { opacity: 0; pointer-events: none; }
 .projects.slider {
   display: flex; gap: 20px; overflow-x: auto; overflow-y: hidden;
