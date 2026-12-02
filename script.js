@@ -1,65 +1,3 @@
-/* =========================================================
-   YOUR PROJECTS — add new ones here!
-   Copy one block { ... }, paste it into the list, fill it in.
-   "link" = live demo, "code" = GitHub repo. Leave "" if none.
-   ========================================================= */
-const projects = [
-  {
-    title: "Platform Shooter",
-    status: "In development",
-    image: "images/platform-shooter.png",
-    description: "A pixel-art platform shooter made in Godot 4, where your gun's recoil is your double jump.",
-    more: "Shoot downward and the recoil launches you into the air. Fight through levels of enemies that hunt you, and pick a random power after each one, like ricochet, explosive or homing bullets, so every run plays differently. Spend coins in the shop on upgrades between levels.",
-    tags: ["Godot 4", "GDScript", "Pixel art"],
-    link: "",
-    code: "",
-  },
-  // {
-  //   title: "My First Project",
-  //   image: "images/my-first-project.png",   // optional picture
-  //   more: "Longer text shown after Read more.",  // optional
-  //   description: "A short sentence about what it does and why you built it.",
-  //   tags: ["HTML", "CSS", "JavaScript"],
-  //   link: "https://m-gustafik.github.io/my-first-project",
-  //   code: "https://github.com/m-gustafik/my-first-project",
-  // },
-];
-
-/* =========================================================
-   YOUR COLLABORATIONS — projects made with other people.
-   Same idea: copy a block, paste it, fill it in.
-   ========================================================= */
-const collabs = [
-  // {
-  //   title: "Team Project",
-  //   with: "Name Surname",
-  //   description: "What we built together and what my part was.",
-  //   tags: ["JavaScript", "Teamwork"],
-  //   link: "",
-  //   code: "",
-  // },
-];
-
-/* =========================================================
-   YOUR EVENTS — competitions, programs, workshops...
-   Newest first. Copy a block, paste it, fill it in.
-   ========================================================= */
-const events = [
-  {
-    year: "2025",
-    title: "FIRST LEGO League Slovakia",
-    role: "Programmer & presenter",
-    award: "Best Presentation award",
-    description: "Programmed a LEGO Mindstorms robot to complete missions on the competition table, and delivered our team presentation to the judges, introducing our team, our approach and what drives us.",
-  },
-  {
-    year: "2026",
-    title: "ESET 4 schools",
-    role: "Invited participant",
-    description: "Attended the ESET 4 schools program and applied for the duel / chess master challenge.",
-  },
-];
-
 /* ---------- Placeholder cards ----------
    Each list is topped up to 5 cards with "coming soon" placeholders.
    When you add a real one, a placeholder disappears automatically. */
@@ -83,14 +21,13 @@ function placeholders(count, texts) {
 /* ---------- Render projects ---------- */
 const list = document.getElementById("projectList");
 list.innerHTML = projects.map(p => `
-    <article class="card reveal">
+    <article class="card card-clickable reveal">
       ${p.image ? `<div class="card-media"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>` : ""}
       <div class="card-head">
-        <h3>${p.title}</h3>
+        <h3><a class="card-link" href="project.html?p=${p.slug}">${p.title}</a></h3>
         ${p.status ? `<span class="status">${p.status}</span>` : ""}
       </div>
       <p>${p.description}</p>
-      ${p.more ? `<p class="more" hidden>${p.more}</p><button class="more-btn" aria-expanded="false">Read more</button>` : ""}
       <div class="tags">${p.tags.map(t => `<span>#${t}</span>`).join("")}</div>
       <div class="card-links">
         ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Live ↗</a>` : ""}
@@ -102,17 +39,6 @@ list.innerHTML = projects.map(p => `
   { tag: "// loading...", title: "Coming soon", text: "Still in the sketchbook, but not for long." },
   { tag: "// todo", title: "Coming soon", text: "Reserved for whatever I build next." },
 ]);
-
-/* ---------- "Read more" buttons ---------- */
-document.addEventListener("click", e => {
-  const btn = e.target.closest(".more-btn");
-  if (!btn) return;
-  const more = btn.previousElementSibling;
-  const open = more.hidden;
-  more.hidden = !open;
-  btn.textContent = open ? "Show less" : "Read more";
-  btn.setAttribute("aria-expanded", open);
-});
 
 /* ---------- Render collaborations ---------- */
 const collabList = document.getElementById("collabList");
@@ -162,7 +88,7 @@ document.getElementById("eventList").innerHTML = events.map(e => `
   <article class="event">
     <span class="event-year">${e.year}</span>
     <div>
-      <h3>${e.title}${e.role ? `<span class="event-role">${e.role}</span>` : ""}</h3>
+      <h3>${e.link ? `<a class="event-link" href="${e.link}" target="_blank" rel="noopener">${e.title} <span aria-hidden="true">↗</span></a>` : e.title}${e.role ? `<span class="event-role">${e.role}</span>` : ""}</h3>
       <p>${e.description}</p>
       ${e.award ? `<p class="event-award">${e.award}</p>` : ""}
     </div>
