@@ -21,10 +21,10 @@ function placeholders(count, texts) {
 /* ---------- Render projects ---------- */
 const list = document.getElementById("projectList");
 list.innerHTML = projects.map(p => `
-    <article class="card card-clickable reveal">
+    <article class="card card-clickable reveal" data-slug="${p.slug}">
       ${p.image ? `<div class="card-media"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>` : ""}
       <div class="card-head">
-        <h3><a class="card-link" href="project.html?p=${p.slug}">${p.title}</a></h3>
+        <h3><a class="card-link" href="?p=${p.slug}">${p.title}</a></h3>
         ${p.status ? `<span class="status">${p.status}</span>` : ""}
       </div>
       <p>${p.description}</p>
@@ -39,6 +39,180 @@ list.innerHTML = projects.map(p => `
   { tag: "// loading...", title: "Coming soon", text: "Still in the sketchbook, but not for long." },
   { tag: "// todo", title: "Coming soon", text: "Reserved for whatever I build next." },
 ]);
+
+/* ---------- Project view ----------
+   Clicking a project card grows the card into a full-screen panel
+   (the picture glides into place), and closing shrinks it back. */
+const view = document.getElementById("projectView");
+const viewBody = document.getElementById("projectViewBody");
+const homeTitle = document.title;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE = "cubic-bezier(.2, .8, .2, 1)";
+let current = null;   // { p, card }
+let pushedState = false;
+let busy = false;
+
+function projectHTML(p) {
+  const links = [
+    p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">Play / live ↗</a>` : "",
+    p.code ? `<a class="btn btn-ghost" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>` : "",
+  ].join("");
+  const hasAbout = p.about && p.about.length;
+  return `
+    <section class="project-hero">
+      ${p.image ? `<div class="card-media project-media"><img src="${p.image}" alt="${p.title}"></div>` : ""}
+      <div class="pv-fade">
+        <p class="eyebrow">Project</p>
+        <h1 id="projectViewTitle">${p.title}</h1>
+        ${p.status ? `<span class="status">${p.status}</span>` : ""}
+        <p class="lead project-lead">${p.description}</p>
+        <div class="tags project-tags">${p.tags.map(t => `<span>#${t}</span>`).join("")}</div>
+        ${links ? `<div class="actions">${links}</div>` : ""}
+      </div>
+    </section>
+    ${hasAbout ? `
+    <section class="section pv-fade">
+      <h2><span class="num">01</span> About the project</h2>
+      <div class="project-text">${p.about.map(t => `<p>${t}</p>`).join("")}</div>
+    </section>` : ""}
+    ${p.features && p.features.length ? `
+    <section class="section pv-fade">
+      <h2><span class="num">${hasAbout ? "02" : "01"}</span> Features</h2>
+      <ul class="principles">${p.features.map(f => `<li>${f}</li>`).join("")}</ul>
+    </section>` : ""}`;
+}
+
+const cardFor = slug => document.querySelector(`.card-clickable[data-slug="${slug}"]`);
+
+// the panel's outline as a clip-path that exactly covers a rectangle on screen
+function clipTo(r) {
+  return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 18px)`;
+}
+const FULL = "inset(0px 0px 0px 0px round 0px)";
+
+// move/scale an element so it looks like it sits at rect "from", then animate it home
+function glide(el, from, to, reverse) {
+  const t = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+  const frames = [{ transform: t }, { transform: "none" }];
+  return el.animate(reverse ? frames.reverse() : frames, { duration: 520, easing: EASE, fill: "both" });
+}
+
+function lockPage(lock) {
+  const gap = innerWidth - document.documentElement.clientWidth; // scrollbar width, so nothing shifts
+  document.documentElement.classList.toggle("pv-open", lock);
+  document.body.style.paddingRight = lock && gap > 0 ? `${gap}px` : "";
+}
+
+function openProject(p, { push = true, animate = true } = {}) {
+  if (current || busy) return;
+  const card = cardFor(p.slug);
+  current = { p, card };
+  if (push) { history.pushState({ p: p.slug }, "", `?p=${p.slug}`); pushedState = true; }
+  document.title = `${p.title} — Martin Gustafík`;
+
+  viewBody.innerHTML = projectHTML(p);
+  lockPage(true);
+  view.hidden = false;
+  view.scrollTop = 0;
+  view.querySelector(".back-btn").focus({ preventScroll: true });
+  if (card) card.classList.add("visible");
+
+  if (reduceMotion) return;
+  const fades = view.querySelectorAll(".pv-fade, .pv-bar");
+  if (!animate || !card) {
+    view.animate({ opacity: [0, 1] }, { duration: 300, easing: "ease-out" });
+    return;
+  }
+
+  busy = true;
+  const cardRect = card.getBoundingClientRect();
+  const media = view.querySelector(".project-media");
+  const cardMedia = card.querySelector(".card-media");
+  view.animate(
+    { clipPath: [clipTo(cardRect), FULL], backgroundColor: ["#161616", "#0d0d0d"] },
+    { duration: 520, easing: EASE }
+  ).finished.then(() => { busy = false; });
+  if (media && cardMedia) glide(media, cardMedia.getBoundingClientRect(), media.getBoundingClientRect());
+  fades.forEach((el, i) => el.animate(
+    { opacity: [0, 1], transform: ["translateY(18px)", "none"] },
+    { duration: 420, delay: 220 + i * 70, easing: EASE, fill: "backwards" }
+  ));
+  card.style.visibility = "hidden"; // the panel *is* the card now
+}
+
+async function closeProject() {
+  if (!current || busy) return;
+  busy = true;
+  const { card } = current;
+  const done = () => {
+    view.hidden = true;
+    view.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    viewBody.innerHTML = "";
+    lockPage(false);
+    if (card) { card.style.visibility = ""; card.querySelector(".card-link").focus({ preventScroll: true }); }
+    document.title = homeTitle;
+    current = null;
+    busy = false;
+  };
+
+  if (reduceMotion) return done();
+  if (!card) {
+    await view.animate({ opacity: [1, 0] }, { duration: 220, easing: "ease-in", fill: "forwards" }).finished;
+    return done();
+  }
+
+  // make sure the card is on screen to shrink back into (hidden behind the panel, so no visible jump)
+  card.classList.add("visible");
+  const r0 = card.getBoundingClientRect();
+  if (r0.top < 0 || r0.bottom > innerHeight) {
+    document.documentElement.style.scrollBehavior = "auto";
+    card.scrollIntoView({ block: "center", inline: "nearest" });
+    document.documentElement.style.scrollBehavior = "";
+  }
+  const cardRect = card.getBoundingClientRect();
+  const media = view.querySelector(".project-media");
+  const cardMedia = card.querySelector(".card-media");
+
+  view.querySelectorAll(".pv-fade, .pv-bar").forEach(el =>
+    el.animate({ opacity: [1, 0] }, { duration: 160, easing: "ease-in", fill: "forwards" }));
+  if (media && cardMedia) glide(media, cardMedia.getBoundingClientRect(), media.getBoundingClientRect(), true);
+  await view.animate(
+    { clipPath: [FULL, clipTo(cardRect)], backgroundColor: ["#0d0d0d", "#161616"] },
+    { duration: 520, easing: EASE, fill: "forwards" }
+  ).finished;
+  done();
+}
+
+// close = go back in history if we added an entry, so the browser back button works too
+function requestClose() {
+  if (!current || busy) return;
+  if (pushedState) { pushedState = false; history.back(); }
+  else { history.replaceState(null, "", location.pathname + "#projects"); closeProject(); }
+}
+
+list.addEventListener("click", e => {
+  const card = e.target.closest(".card-clickable");
+  if (!card || e.target.closest(".card-links a")) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab etc.
+  e.preventDefault();
+  openProject(projects.find(p => p.slug === card.dataset.slug));
+});
+view.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", e => {
+  e.preventDefault();
+  requestClose();
+}));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && current) requestClose(); });
+addEventListener("popstate", () => {
+  const slug = new URLSearchParams(location.search).get("p");
+  const p = projects.find(x => x.slug === slug);
+  if (current && !p) { pushedState = false; closeProject(); }
+  else if (!current && p) { openProject(p, { push: false }); pushedState = false; }
+});
+// opened from a direct link like ?p=platform-shooter
+{
+  const p = projects.find(x => x.slug === new URLSearchParams(location.search).get("p"));
+  if (p) openProject(p, { push: false, animate: false });
+}
 
 /* ---------- Render collaborations ---------- */
 const collabList = document.getElementById("collabList");

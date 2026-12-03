@@ -247,7 +247,18 @@ footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size:
 .event p.event-award { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--text); font-weight: 500; font-size: .92rem; }
 .event p.event-award::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
-/* PROJECT PAGE */
+/* PROJECT VIEW (the panel a card grows into) */
+html.pv-open { overflow: hidden; }
+.project-view {
+  position: fixed; inset: 0; z-index: 30;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg);
+}
+.project-view[hidden] { display: none; }
+.project-view .nav { position: sticky; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 80px) 40px; }
+.project-media { transform-origin: top left; will-change: transform; }
+
 .project-hero {
   display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(40px, 6vw, 90px); align-items: center;
   padding: 70px 0 90px;
